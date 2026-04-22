@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>By Servin · Marketing</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --obsidian: #0A0A0A;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --ivory: #F8F6F2;
+    --mocha: #8B7355;
+    --charcoal: #2A2A2A;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--obsidian);
+    color: var(--ivory);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid rgba(201,169,110,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.15em;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(248,246,242,0.6);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 0.5px solid var(--gold);
+    padding: 0.6rem 1.5rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--obsidian);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    border: 0.5px solid rgba(201,169,110,0.08);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-bg-line:nth-child(2) { width: 900px; height: 900px; opacity: 0.5; }
+  .hero-bg-line:nth-child(3) { width: 1200px; height: 1200px; opacity: 0.25; }
+
+  .hero-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    color: rgba(248,246,242,0.5);
+    margin-bottom: 3rem;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+
+  .hero-line {
+    width: 60px;
+    height: 0.5px;
+    background: var(--gold);
+    margin: 0 auto 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-desc {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: rgba(248,246,242,0.5);
+    text-transform: uppercase;
+    max-width: 400px;
+    line-height: 2;
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+    margin-bottom: 3.5rem;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--obsidian);
+    background: var(--gold);
+    padding: 1rem 3rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    opacity: 0;
+    animation: fadeUp 1s 1.3s forwards;
+  }
+
+  .hero-cta:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  /* MANIFESTO */
+  .manifesto {
+    padding: 8rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+  }
+
+  .manifesto-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ivory);
+    margin-bottom: 2rem;
+  }
+
+  .manifesto-quote span { color: var(--gold); }
+
+  .manifesto-author {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mocha);
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 6rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+    border-top: 0.5px solid rgba(201,169,110,0.12);
+  }
+
+  .about-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+
+  .about-text {
+    font-size: 0.85rem;
+    line-height: 2;
+    color: rgba(248,246,242,0.6);
+    margin-bottom: 1rem;
+  }
+
+  .about-signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-top: 2rem;
+  }
+
+  .about-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-monogram {
+    width: 280px;
+    height: 280px;
+    border: 0.5px solid rgba(201,169,110,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .about-monogram::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 0.5px solid rgba(201,169,110,0.15);
+  }
+
+  .about-monogram-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    font-weight: 300;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 8rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-top: 0.5px solid rgba(201,169,110,0.12);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    color: var(--white);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(201,169,110,0.12);
+  }
+
+  .service-card {
+    background: var(--obsidian);
+    padding: 3rem 2.5rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .service-card:hover { background: var(--charcoal); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(201,169,110,0.15);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 1rem;
+    line-height: 1.3;
+  }
+
+  .service-desc {
+    font-size: 0.78rem;
+    line-height: 1.9;
+    color: rgba(248,246,242,0.5);
+  }
+
+  /* DIFFERENTIALS */
+  .differentials {
+    padding: 8rem 4rem;
+    background: var(--charcoal);
+    border-top: 0.5px solid rgba(201,169,110,0.12);
+    border-bottom: 0.5px solid rgba(201,169,110,0.12);
+  }
+
+  .diff-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    margin-top: 4rem;
+  }
+
+  .diff-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .diff-icon {
+    width: 40px;
+    height: 40px;
+    border: 0.5px solid var(--gold);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+
+  .diff-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .diff-text {
+    font-size: 0.78rem;
+    line-height: 1.9;
+    color: rgba(248,246,242,0.5);
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    padding: 10rem 4rem;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-title em { color: var(--gold); font-style: italic; }
+
+  .cta-desc {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: rgba(248,246,242,0.5);
+    margin-bottom: 3rem;
+    line-height: 2;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--obsidian);
+    background: var(--gold);
+    padding: 1.2rem 4rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-btn:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+
+  .cta-note {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mocha);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid rgba(201,169,110,0.12);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.15em;
+  }
+
+  .footer-logo span { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: rgba(248,246,242,0.3);
+  }
+
+  .footer-social {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mocha);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-social:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .about { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+    .about-visual { display: none; }
+    .services { padding: 4rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .differentials { padding: 4rem 1.5rem; }
+    .diff-grid { grid-template-columns: 1fr; }
+    .manifesto { padding: 4rem 1.5rem; }
+    .cta-section { padding: 5rem 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo"><span>By</span> Servin</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5548999999999" class="nav-cta">Falar conosco</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-line"></div>
+  <div class="hero-bg-line"></div>
+  <div class="hero-bg-line"></div>
+
+  <p class="hero-tag">Para profissionais da saúde que não querem ser comuns</p>
+  <h1 class="hero-title">Construímos autoridade<br>que <em>transforma agenda</em><br>e faturamento.</h1>
+  <p class="hero-subtitle">By Servin</p>
+  <div class="hero-line"></div>
+  <p class="hero-desc">Agenda cheia. Ticket alto.<br>Sem depender de indicação.</p>
+  <a href="https://wa.me/5548999999999" class="hero-cta">Solicitar proposta</a>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <p class="manifesto-quote reveal">
+    "Você não cobra pouco porque seu trabalho vale pouco.<br>
+    Você cobra pouco porque ainda não construiu a <span>autoridade que justifica o preço certo.</span>"
+  </p>
+  <span class="manifesto-author reveal">By Servin · Manifesto</span>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div>
+    <p class="about-label reveal">Quem somos</p>
+    <h2 class="about-title reveal">Uma agência boutique criada para quem não quer ser mais um.</h2>
+    <p class="about-text reveal">
+      A By Servin nasceu da crença de que profissionais de saúde e bem-estar merecem marketing feito sob medida — não pacotes genéricos, não fórmulas prontas.
+    </p>
+    <p class="about-text reveal">
+      Atendemos poucos clientes intencionalmente. Cada negócio recebe atenção total, estratégia personalizada e um parceiro que entende o seu mercado de verdade.
+    </p>
+    <p class="about-text reveal">
+      Aqui, você não é mais um cliente. Você é a prioridade.
+    </p>
+    <p class="about-signature reveal">Juan Servin</p>
+  </div>
+  <div class="about-visual">
+    <div class="about-monogram reveal">
+      <span class="about-monogram-text">BS</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicos">
+  <div class="section-header">
+    <span class="section-label reveal">O que fazemos</span>
+    <h2 class="section-title reveal">Serviços pensados<br>para o seu negócio</h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-number">01</div>
+      <h3 class="service-title">Autoridade & Social Media</h3>
+      <p class="service-desc">Construímos sua presença digital com estratégia e consistência. Conteúdo que posiciona, engaja e atrai o cliente certo — sem depender de sorte ou viralização.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-number">02</div>
+      <h3 class="service-title">Tráfego Pago</h3>
+      <p class="service-desc">Meta Ads, Google Ads e TikTok Ads gerenciados com foco em resultado. Cada real investido tem um objetivo claro: trazer clientes reais para o seu negócio.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-number">03</div>
+      <h3 class="service-title">Consultoria Estratégica</h3>
+      <p class="service-desc">Mais do que execução, entregamos visão. Posicionamento, precificação, relacionamento com o cliente — pensamos junto no crescimento do seu negócio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENTIALS -->
+<section class="differentials">
+  <div class="diff-inner">
+    <div class="section-header">
+      <span class="section-label reveal">Por que By Servin</span>
+      <h2 class="section-title reveal">O que nos torna diferentes</h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-item reveal">
+        <div class="diff-icon">I</div>
+        <div>
+          <h4 class="diff-title">Especialistas no seu nicho</h4>
+          <p class="diff-text">Falamos a língua de quem trabalha com saúde e bem-estar. Entendemos as suas dores, o seu cliente e o que realmente funciona no seu mercado.</p>
+        </div>
+      </div>
+      <div class="diff-item reveal">
+        <div class="diff-icon">II</div>
+        <div>
+          <h4 class="diff-title">Poucos clientes. Atenção total.</h4>
+          <p class="diff-text">Escolhemos trabalhar com poucos para entregar muito. Você nunca será tratado como mais um número numa carteira gigante de clientes.</p>
+        </div>
+      </div>
+      <div class="diff-item reveal">
+        <div class="diff-icon">III</div>
+        <div>
+          <h4 class="diff-title">Estratégia sob medida</h4>
+          <p class="diff-text">Nada de pacotes prontos. Cada plano é construído do zero para o seu negócio, seus objetivos e o seu momento.</p>
+        </div>
+      </div>
+      <div class="diff-item reveal">
+        <div class="diff-icon">IV</div>
+        <div>
+          <h4 class="diff-title">Foco em resultado real</h4>
+          <p class="diff-text">Não vendemos posts. Vendemos agenda cheia, autoridade construída e clientes que pagam o seu preço sem questionar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contato">
+  <h2 class="cta-title reveal">Pronto para cobrar<br><em>o que você</em><br>realmente vale?</h2>
+  <p class="cta-desc reveal">Agenda vazia e ticket baixo não são falta de talento.<br>São falta de posicionamento. A gente resolve isso.</p>
+  <a href="https://wa.me/5548999999999" class="cta-btn reveal">Quero uma proposta exclusiva</a>
+  <span class="cta-note reveal">Vagas limitadas · Saúde & Bem-estar</span>
+</section>
+
+<footer>
+  <span class="footer-logo"><span>By</span> Servin</span>
+  <span class="footer-copy">© 2025 By Servin · Todos os direitos reservados</span>
+  <a href="https://instagram.com/by.servin" class="footer-social">@by.servin</a>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
