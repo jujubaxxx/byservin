@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>By Servin · Marketing</title>
+<title>Servin Studio · Marketing Estratégico</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -17,7 +18,6 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -28,7 +28,6 @@
     overflow-x: hidden;
   }
 
-  /* NOISE TEXTURE */
   body::before {
     content: '';
     position: fixed;
@@ -42,29 +41,51 @@
   /* NAV */
   nav {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    top: 0; left: 0; right: 0;
     z-index: 100;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 1.5rem 4rem;
-    background: rgba(10,10,10,0.85);
+    background: rgba(10,10,10,0.88);
     backdrop-filter: blur(12px);
     border-bottom: 0.5px solid rgba(201,169,110,0.15);
   }
 
   .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem;
-    font-weight: 400;
-    color: var(--white);
-    letter-spacing: 0.15em;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     text-decoration: none;
   }
 
-  .nav-logo span { color: var(--gold); }
+  .nav-logo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.22em;
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .nav-logo-divider {
+    width: 100%;
+    height: 0.5px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0.6;
+    margin-bottom: 3px;
+  }
+
+  .nav-logo-sub {
+    font-size: 0.45rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 1;
+    text-align: center;
+  }
 
   .nav-links {
     display: flex;
@@ -94,10 +115,7 @@
     transition: all 0.3s;
   }
 
-  .nav-cta:hover {
-    background: var(--gold);
-    color: var(--obsidian);
-  }
+  .nav-cta:hover { background: var(--gold); color: var(--obsidian); }
 
   /* HERO */
   .hero {
@@ -114,11 +132,9 @@
 
   .hero-bg-line {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: 50%; left: 50%;
     transform: translate(-50%, -50%);
-    width: 600px;
-    height: 600px;
+    width: 600px; height: 600px;
     border: 0.5px solid rgba(201,169,110,0.08);
     border-radius: 50%;
     pointer-events: none;
@@ -137,39 +153,57 @@
     animation: fadeUp 1s 0.3s forwards;
   }
 
-  .hero-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(3.5rem, 8vw, 7rem);
-    font-weight: 300;
-    line-height: 1.05;
-    letter-spacing: 0.02em;
-    color: var(--white);
-    margin-bottom: 1rem;
+  .hero-wordmark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2.5rem;
     opacity: 0;
     animation: fadeUp 1s 0.5s forwards;
   }
 
-  .hero-title em {
-    font-style: italic;
+  .hero-wordmark-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.18em;
+    line-height: 1;
+  }
+
+  .hero-wordmark-line {
+    width: 100%;
+    height: 0.5px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .hero-wordmark-sub {
+    font-size: clamp(0.55rem, 1vw, 0.7rem);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
     color: var(--gold);
   }
 
-  .hero-subtitle {
-    font-size: clamp(2rem, 4vw, 3.5rem);
+  .hero-title {
     font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4.5vw, 4rem);
     font-weight: 300;
-    color: rgba(248,246,242,0.5);
-    margin-bottom: 3rem;
-    letter-spacing: 0.05em;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: rgba(248,246,242,0.75);
+    margin-bottom: 2.5rem;
     opacity: 0;
     animation: fadeUp 1s 0.7s forwards;
   }
 
+  .hero-title em { font-style: italic; color: var(--gold); }
+
   .hero-line {
-    width: 60px;
-    height: 0.5px;
+    width: 60px; height: 0.5px;
     background: var(--gold);
-    margin: 0 auto 2.5rem;
+    margin: 0 auto 2rem;
     opacity: 0;
     animation: fadeUp 1s 0.9s forwards;
   }
@@ -177,7 +211,7 @@
   .hero-desc {
     font-size: 0.8rem;
     letter-spacing: 0.12em;
-    color: rgba(248,246,242,0.5);
+    color: rgba(248,246,242,0.45);
     text-transform: uppercase;
     max-width: 400px;
     line-height: 2;
@@ -200,10 +234,7 @@
     animation: fadeUp 1s 1.3s forwards;
   }
 
-  .hero-cta:hover {
-    background: var(--gold-light);
-    transform: translateY(-2px);
-  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
 
   /* MANIFESTO */
   .manifesto {
@@ -211,7 +242,6 @@
     max-width: 900px;
     margin: 0 auto;
     text-align: center;
-    position: relative;
   }
 
   .manifesto-quote {
@@ -278,36 +308,49 @@
   }
 
   .about-visual {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  .about-monogram {
-    width: 280px;
-    height: 280px;
-    border: 0.5px solid rgba(201,169,110,0.3);
+  .about-wordmark-box {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    gap: 10px;
+    padding: 3rem;
+    border: 0.5px solid rgba(201,169,110,0.2);
     position: relative;
   }
 
-  .about-monogram::before {
+  .about-wordmark-box::before {
     content: '';
     position: absolute;
-    inset: 12px;
-    border: 0.5px solid rgba(201,169,110,0.15);
+    inset: 10px;
+    border: 0.5px solid rgba(201,169,110,0.08);
   }
 
-  .about-monogram-text {
+  .about-wm-name {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 6rem;
-    font-weight: 300;
+    font-size: 2.8rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.18em;
+    line-height: 1;
+  }
+
+  .about-wm-line {
+    width: 100%;
+    height: 0.5px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .about-wm-sub {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
     color: var(--gold);
-    letter-spacing: 0.1em;
-    opacity: 0.8;
   }
 
   /* SERVICES */
@@ -357,9 +400,7 @@
   .service-card::after {
     content: '';
     position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    bottom: 0; left: 0; right: 0;
     height: 2px;
     background: var(--gold);
     transform: scaleX(0);
@@ -401,10 +442,7 @@
     border-bottom: 0.5px solid rgba(201,169,110,0.12);
   }
 
-  .diff-inner {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
+  .diff-inner { max-width: 1200px; margin: 0 auto; }
 
   .diff-grid {
     display: grid;
@@ -413,15 +451,10 @@
     margin-top: 4rem;
   }
 
-  .diff-item {
-    display: flex;
-    gap: 1.5rem;
-    align-items: flex-start;
-  }
+  .diff-item { display: flex; gap: 1.5rem; align-items: flex-start; }
 
   .diff-icon {
-    width: 40px;
-    height: 40px;
+    width: 40px; height: 40px;
     border: 0.5px solid var(--gold);
     flex-shrink: 0;
     display: flex;
@@ -447,7 +480,7 @@
     color: rgba(248,246,242,0.5);
   }
 
-  /* CTA SECTION */
+  /* CTA */
   .cta-section {
     padding: 10rem 4rem;
     text-align: center;
@@ -487,10 +520,7 @@
     margin-bottom: 1.5rem;
   }
 
-  .cta-btn:hover {
-    background: var(--gold-light);
-    transform: translateY(-2px);
-  }
+  .cta-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
 
   .cta-note {
     display: block;
@@ -510,14 +540,38 @@
   }
 
   .footer-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.2rem;
-    font-weight: 400;
-    color: var(--white);
-    letter-spacing: 0.15em;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
   }
 
-  .footer-logo span { color: var(--gold); }
+  .footer-logo-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.22em;
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .footer-logo-divider {
+    width: 100%;
+    height: 0.5px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    opacity: 0.6;
+    margin-bottom: 5px;
+  }
+
+  .footer-logo-sub {
+    font-size: 0.45rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: left;
+  }
 
   .footer-copy {
     font-size: 0.65rem;
@@ -548,10 +602,7 @@
     transition: opacity 0.8s ease, transform 0.8s ease;
   }
 
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
 
   @media (max-width: 768px) {
     nav { padding: 1.2rem 1.5rem; }
@@ -572,7 +623,11 @@
 <body>
 
 <nav>
-  <a href="#" class="nav-logo"><span>By</span> Servin</a>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-name">SERVIN STUDIO</span>
+    <div class="nav-logo-divider"></div>
+    <span class="nav-logo-sub">Marketing Estratégico</span>
+  </a>
   <ul class="nav-links">
     <li><a href="#sobre">Sobre</a></li>
     <li><a href="#servicos">Serviços</a></li>
@@ -588,8 +643,14 @@
   <div class="hero-bg-line"></div>
 
   <p class="hero-tag">Para profissionais da saúde que não querem ser comuns</p>
+
+  <div class="hero-wordmark">
+    <span class="hero-wordmark-name">SERVIN STUDIO</span>
+    <div class="hero-wordmark-line"></div>
+    <span class="hero-wordmark-sub">Marketing Estratégico</span>
+  </div>
+
   <h1 class="hero-title">Construímos autoridade<br>que <em>transforma agenda</em><br>e faturamento.</h1>
-  <p class="hero-subtitle">By Servin</p>
   <div class="hero-line"></div>
   <p class="hero-desc">Agenda cheia. Ticket alto.<br>Sem depender de indicação.</p>
   <a href="https://wa.me/5548996693426?text=Ol%C3%A1%2C%20quero%20aumentar%20minha%20autoridade%20nas%20redes%20sociais" class="hero-cta">Solicitar proposta</a>
@@ -601,7 +662,7 @@
     "Você não cobra pouco porque seu trabalho vale pouco.<br>
     Você cobra pouco porque ainda não construiu a <span>autoridade que justifica o preço certo.</span>"
   </p>
-  <span class="manifesto-author reveal">By Servin · Manifesto</span>
+  <span class="manifesto-author reveal">Servin Studio · Manifesto</span>
 </section>
 
 <!-- ABOUT -->
@@ -610,7 +671,7 @@
     <p class="about-label reveal">Quem somos</p>
     <h2 class="about-title reveal">Uma agência boutique criada para quem não quer ser mais um.</h2>
     <p class="about-text reveal">
-      A By Servin nasceu da crença de que profissionais de saúde e bem-estar merecem marketing feito sob medida — não pacotes genéricos, não fórmulas prontas.
+      A Servin Studio nasceu da crença de que profissionais de saúde e bem-estar merecem marketing feito sob medida — não pacotes genéricos, não fórmulas prontas.
     </p>
     <p class="about-text reveal">
       Atendemos poucos clientes intencionalmente. Cada negócio recebe atenção total, estratégia personalizada e um parceiro que entende o seu mercado de verdade.
@@ -621,9 +682,7 @@
     <p class="about-signature reveal">Juan Servin</p>
   </div>
   <div class="about-visual">
-    <div class="about-monogram reveal">
-      <span class="about-monogram-text">BS</span>
-    </div>
+    <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAMgAyADASIAAhEBAxEB/8QAHQABAQEBAQEAAwEAAAAAAAAAAAcIBgUEAQIDCf/EAEoQAQAABAELAAgCBQoFAwUAAAABAgMEBQYHCBEXN1aEpLTTEiExQVFhcYETkSIyobGyFBU1QlJicnSCkiNTosHSFjPCJENElPD/xAAaAQEBAAMBAQAAAAAAAAAAAAAABAIDBQEG/8QANhEBAAEBBQYEBAUFAQEBAAAAAAECAwQRocEhJERhYoEFEjGCMkFRcRMUIpGxFTM0QtHw4fH/2gAMAwEAAhEDEQA/AMhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0PkDkjk3mzyPp5cZcUpauJ1IQmtraeSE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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//Z" alt="Servin Studio Monogram" class="reveal" style="width:280px;height:280px;object-fit:contain;opacity:0.9;" />
   </div>
 </section>
 
@@ -633,7 +692,6 @@
     <span class="section-label reveal">O que fazemos</span>
     <h2 class="section-title reveal">Serviços pensados<br>para o seu negócio</h2>
   </div>
-
   <div class="services-grid">
     <div class="service-card reveal">
       <div class="service-number">01</div>
@@ -657,7 +715,7 @@
 <section class="differentials">
   <div class="diff-inner">
     <div class="section-header">
-      <span class="section-label reveal">Por que By Servin</span>
+      <span class="section-label reveal">Por que Servin Studio</span>
       <h2 class="section-title reveal">O que nos torna diferentes</h2>
     </div>
     <div class="diff-grid">
@@ -702,9 +760,13 @@
 </section>
 
 <footer>
-  <span class="footer-logo"><span>By</span> Servin</span>
-  <span class="footer-copy">© 2026 By Servin · Todos os direitos reservados</span>
-  <a href="https://instagram.com/by.servin" class="footer-social">@by.servin</a>
+  <div class="footer-logo">
+    <span class="footer-logo-name">SERVIN STUDIO</span>
+    <div class="footer-logo-divider"></div>
+    <span class="footer-logo-sub">Marketing Estratégico</span>
+  </div>
+  <span class="footer-copy">© 2025 Servin Studio · Todos os direitos reservados</span>
+  <a href="https://instagram.com/servin.studio" class="footer-social">@servin.studio</a>
 </footer>
 
 <script>
